@@ -1,2 +1,3 @@
 # Dossiers créés par Maven ne doivent pas etre envoyer sur git
 target/
+.idea/

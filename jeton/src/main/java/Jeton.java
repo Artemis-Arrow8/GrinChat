@@ -23,4 +23,11 @@ public class Jeton {
     public void liberer() {
         disponible = true;
     }
+    public boolean estValide() {
+        return numero > 0;
+    }
+    public void invalider() {
+        numero = 0;
+        disponible = false;
+    }
 }

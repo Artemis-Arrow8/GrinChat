@@ -18,6 +18,8 @@
     <modules>
         <module>commun</module>
         <module>causal</module>
+        <module>simulateur</module>
+        <module>jeton</module>
     </modules>
 
     <properties>

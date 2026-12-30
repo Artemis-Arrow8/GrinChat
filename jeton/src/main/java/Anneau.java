@@ -1,10 +1,15 @@
+
+import grinchat.commun.ReseauLocal;
+import grinchat.commun.TransportLocal;
+
 public class Anneau {
 
     private Noeud premier;
 
-    public void ajouterNoeud(String nom) {
+    public void ajouterNoeud(String nom, String groupe, ReseauLocal reseau) {
 
-        Noeud nouveau = new Noeud(nom);
+        TransportLocal transport = new TransportLocal(nom, groupe, reseau);
+        Noeud nouveau = new Noeud(nom, transport);
 
         if (premier == null) {
             premier = nouveau;

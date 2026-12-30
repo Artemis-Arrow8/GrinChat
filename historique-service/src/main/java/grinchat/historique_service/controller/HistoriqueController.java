@@ -31,8 +31,9 @@ public class HistoriqueController {
     // Recuperer les messages apres un message deja recu
     @GetMapping("/messages")
     public List<Message> recuperer(
-            @RequestParam String groupe,
-            @RequestParam(required = false) String dernierIdRecu) {
+            @RequestParam(name = "groupe") String groupe,
+            @RequestParam(name = "dernierIdRecu", required = false)
+            String dernierIdRecu) {
 
         return historiqueService.depuis(groupe, dernierIdRecu);
     }
@@ -40,9 +41,9 @@ public class HistoriqueController {
     // Recuperer les messages avec pagination
     @GetMapping("/messages/page")
     public Page<Message> recupererAvecPagination(
-            @RequestParam String groupe,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int taille) {
+            @RequestParam(name = "groupe") String groupe,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "taille", defaultValue = "20") int taille) {
 
         verifierPagination(page, taille);
 
@@ -55,11 +56,11 @@ public class HistoriqueController {
     // Rechercher les messages entre deux dates avec pagination
     @GetMapping("/messages/date")
     public Page<Message> rechercherParDate(
-            @RequestParam String groupe,
-            @RequestParam Instant debut,
-            @RequestParam Instant fin,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int taille) {
+            @RequestParam(name = "groupe") String groupe,
+            @RequestParam(name = "debut") Instant debut,
+            @RequestParam(name = "fin") Instant fin,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "taille", defaultValue = "20") int taille) {
 
         verifierPagination(page, taille);
 

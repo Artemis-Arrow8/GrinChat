@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Les liens de la balise project :
+     xmlns : indique que ce fichier suit le format Maven
+     xmlns:xsi : permet d'utiliser schemaLocation juste en dessous
+     xsi:schemaLocation : le lien vers les règles du format, pour que l'éditeur signale les erreurs -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>grinchat</groupId>
+    <artifactId>grinchat</artifactId>
+    <version>1.0</version>
+    <!-- "pom" : ce projet ne contient pas de code, il regroupe des modules -->
+    <packaging>pom</packaging>
+
+    <!-- Liste des modules. Chaque membre ajoute le sien ici -->
+    <modules>
+        <module>commun</module>
+        <module>causal</module>
+        <module>simulateur</module>
+        <module>jeton</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <!-- UTF-8 pour bien lire les accents -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit : sert à écrire les tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Surefire : lance les tests JUnit automatiquement -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

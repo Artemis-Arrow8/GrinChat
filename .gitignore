@@ -1,0 +1,15 @@
+﻿# Fichiers générés par Maven
+target/
+**/target/
+
+# Fichiers des IDE
+.idea/
+.vscode/
+*.iml
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

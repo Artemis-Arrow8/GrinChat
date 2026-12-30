@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrinChat | Messagerie collaborative</title>
+
+    <style>
+        :root {
+            --navy: #14243e;
+            --navy-light: #203858;
+            --gold: #c9a45c;
+            --background: #f3f5f9;
+            --white: #ffffff;
+            --text: #263449;
+            --muted: #8994a5;
+            --border: #e8ecf2;
+            --green: #20a779;
+            --red: #df5c5c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* BARRE LATERALE */
+
+        .sidebar {
+            width: 280px;
+            background: var(--navy);
+            color: white;
+            padding: 30px 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 55px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--gold);
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .sidebar-label {
+            font-size: 11px;
+            color: #9ba9bc;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .group-card {
+            background: rgba(255,255,255,0.08);
+            border-left: 3px solid var(--gold);
+            padding: 17px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .group-card strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .group-card small {
+            color: #aab7c9;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            color: #9ba9bc;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* CONTENU PRINCIPAL */
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 85px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .topbar h2 {
+            font-size: 19px;
+            color: var(--navy);
+        }
+
+        .connection {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--red);
+        }
+
+        .status-dot.connected {
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(32,167,121,0.4);
+        }
+
+        /* ZONE DE DISCUSSION */
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-card {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(20,36,62,0.04);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 23px 27px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .group-avatar {
+            width: 45px;
+            height: 45px;
+            background: #f4ead6;
+            color: #a77d32;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .chat-title h3 {
+            font-size: 16px;
+            color: var(--navy);
+        }
+
+        .chat-title p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .messages {
+            flex: 1;
+            min-height: 350px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 28px;
+            background: #fbfcfe;
+        }
+
+        .welcome {
+            text-align: center;
+            margin: 75px auto;
+            color: var(--muted);
+        }
+
+        .welcome-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            max-width: 75%;
+            align-items: flex-start;
+        }
+
+        .message.mine {
+            margin-left: auto;
+            align-items: flex-end;
+        }
+
+        .message-author {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .message-bubble {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 13px 17px;
+            border-radius: 4px 13px 13px 13px;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .message.mine .message-bubble {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 13px 4px 13px 13px;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* ZONE DE SAISIE */
+
+        .composer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .composer-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .composer input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .composer input:focus,
+        .setup input:focus {
+            border-color: var(--gold);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .send-btn {
+            background: var(--navy);
+            color: white;
+            padding: 0 25px;
+            border-radius: 9px;
+        }
+
+        .send-btn:hover {
+            background: var(--navy-light);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* FORMULAIRE DE CONNEXION */
+
+        .setup {
+            padding: 20px 25px;
+            background: #fffdf8;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setup-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .setup-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .setup input {
+            flex: 1;
+            min-width: 130px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .connect-btn {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        .connect-btn:hover {
+            background: #b89149;
+        }
+
+        .disconnect-btn {
+            background: #fceaea;
+            color: var(--red);
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                display: none;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 12px;
+            }
+
+            .chat-header {
+                padding: 18px;
+            }
+
+            .messages {
+                padding: 18px;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .composer {
+                padding: 15px;
+            }
+
+            .send-btn {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <h1>Grin<span>Chat</span></h1>
+        </div>
+
+        <p class="sidebar-label">Espace de discussion</p>
+
+        <div class="group-card">
+            <strong>Conversation active</strong>
+            <small id="sidebarGroup">Aucun groupe sélectionné</small>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>GrinChat</p>
+            <p>Messagerie collaborative</p>
+            <p>Communication en temps réel</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Messagerie</h2>
+
+            <div class="connection">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statut">Déconnecté</span>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="chat-card">
+
+                <div class="chat-header">
+
+                    <div class="chat-title">
+                        <div class="group-avatar">✉</div>
+
+                        <div>
+                            <h3 id="chatGroup">Discussion générale</h3>
+                            <p>Votre espace de communication</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="setup">
+
+                    <p class="setup-title">Connexion à une conversation</p>
+
+                    <div class="setup-row">
+                        <input id="groupe" placeholder="Nom du groupe">
+                        <input id="emetteur" placeholder="Votre nom">
+
+                        <button class="connect-btn" onclick="connecter()">
+                            Se connecter
+                        </button>
+
+                        <button class="disconnect-btn" onclick="deconnecter()">
+                            Quitter
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="messages" id="messages">
+
+                    <div class="welcome" id="welcome">
+                        <div class="welcome-icon">✉</div>
+                        <h3>Bienvenue sur GrinChat</h3>
+                        <p>Connectez-vous à un groupe pour commencer à discuter.</p>
+                    </div>
+
+                </div>
+
+                <div class="composer">
+
+                    <div class="composer-row">
+
+                        <input
+                                id="texte"
+                                type="text"
+                                placeholder="Écrivez votre message..."
+                                onkeydown="if(event.key === 'Enter') envoyer()"
+                                disabled
+                        >
+
+                        <button
+                                class="send-btn"
+                                id="sendBtn"
+                                onclick="envoyer()"
+                                disabled
+                        >
+                            Envoyer ➤
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    let socket = null;
+    let dernierIdRecu = null;
+    let reconnexionActive = false;
+    let tentative = 0;
+    let groupeActuel = "";
+    let emetteurActuel = "";
+    let reconnexionTimer = null;
+
+    const messagesAffiches = new Set();
+
+    function statut(texte, connecte = false) {
+        document.getElementById("statut").textContent = texte;
+
+        document.getElementById("statusDot")
+            .classList.toggle("connected", connecte);
+    }
+
+    function afficher(message) {
+
+        if (!message.id || messagesAffiches.has(message.id)) {
+            return;
+        }
+
+        messagesAffiches.add(message.id);
+
+        const zone = document.getElementById("messages");
+        const welcome = document.getElementById("welcome");
+
+        if (welcome) welcome.remove();
+
+        const element = document.createElement("div");
+
+        const mien = message.emetteur === emetteurActuel;
+
+        element.className = mien ? "message mine" : "message";
+
+        const auteur = document.createElement("div");
+        auteur.className = "message-author";
+        auteur.textContent = mien ? "Vous" : message.emetteur;
+
+        const bulle = document.createElement("div");
+        bulle.className = "message-bubble";
+        bulle.textContent = message.texte || "";
+
+        const heure = document.createElement("div");
+        heure.className = "message-time";
+
+        heure.textContent = new Date(
+            message.heureTelephone || Date.now()
+        ).toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        element.appendChild(auteur);
+        element.appendChild(bulle);
+        element.appendChild(heure);
+
+        zone.appendChild(element);
+        zone.scrollTop = zone.scrollHeight;
+
+        dernierIdRecu = message.id;
+    }
+
+    async function recupererMessages() {
+
+        let url = "/api/historique/messages?groupe="
+            + encodeURIComponent(groupeActuel);
+
+        if (dernierIdRecu) {
+            url += "&dernierIdRecu="
+                + encodeURIComponent(dernierIdRecu);
+        }
+
+        try {
+
+            const reponse = await fetch(url);
+
+            if (!reponse.ok) {
+                throw new Error("Impossible de récupérer l'historique.");
+            }
+
+            const messages = await reponse.json();
+
+            messages.forEach(afficher);
+
+        } catch (erreur) {
+            console.error(erreur);
+        }
+    }
+
+    function connecter() {
+
+        const groupe = document.getElementById("groupe").value.trim();
+        const emetteur = document.getElementById("emetteur").value.trim();
+
+        if (!groupe || !emetteur) {
+            alert("Veuillez renseigner le groupe et votre nom.");
+            return;
+        }
+
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.close();
+        }
+
+        clearTimeout(reconnexionTimer);
+
+        groupeActuel = groupe;
+        emetteurActuel = emetteur;
+
+        dernierIdRecu = null;
+        messagesAffiches.clear();
+
+        document.getElementById("messages").innerHTML = "";
+
+        document.getElementById("chatGroup").textContent = groupe;
+        document.getElementById("sidebarGroup").textContent = groupe;
+
+        reconnexionActive = true;
+        tentative = 0;
+
+        ouvrirConnexion();
+    }
+
+    function ouvrirConnexion() {
+
+        if (!reconnexionActive) return;
+
+        const protocole = location.protocol === "https:" ? "wss:" : "ws:";
+
+        const url = protocole + "//" + location.host
+            + "/ws/messages?groupe="
+            + encodeURIComponent(groupeActuel);
+
+        statut("Connexion en cours...");
+
+        socket = new WebSocket(url);
+
+        socket.onopen = async function () {
+
+            tentative = 0;
+
+            statut("Connecté", true);
+
+            document.getElementById("texte").disabled = false;
+            document.getElementById("sendBtn").disabled = false;
+
+            await recupererMessages();
+        };
+
+        socket.onmessage = function (event) {
+
+            try {
+                const message = JSON.parse(event.data);
+                afficher(message);
+            } catch (erreur) {
+                console.error("Message invalide :", erreur);
+            }
+        };
+
+        socket.onclose = function () {
+
+            document.getElementById("texte").disabled = true;
+            document.getElementById("sendBtn").disabled = true;
+
+            if (reconnexionActive) {
+
+                tentative++;
+
+                const delai = Math.min(
+                    1000 * Math.pow(2, tentative - 1),
+                    10000
+                );
+
+                statut("Reconnexion dans " + delai / 1000 + " s");
+
+                reconnexionTimer = setTimeout(
+                    ouvrirConnexion,
+                    delai
+                );
+
+            } else {
+                statut("Déconnecté");
+            }
+        };
+
+        socket.onerror = function (erreur) {
+            console.error("Erreur WebSocket :", erreur);
+        };
+    }
+
+    function envoyer() {
+
+        const champ = document.getElementById("texte");
+        const texte = champ.value.trim();
+
+        if (!texte) return;
+
+        if (!socket || socket.readyState !== WebSocket.OPEN) {
+            alert("La connexion est interrompue.");
+            return;
+        }
+
+        const message = {
+            id: crypto.randomUUID(),
+            type: "CHAT",
+            emetteur: emetteurActuel,
+            groupe: groupeActuel,
+            texte: texte,
+            lamport: 0,
+            vecteur: {},
+            heureTelephone: Date.now(),
+            donnees: {}
+        };
+
+        socket.send(JSON.stringify(message));
+
+        champ.value = "";
+        champ.focus();
+    }
+
+    function deconnecter() {
+
+        reconnexionActive = false;
+
+        clearTimeout(reconnexionTimer);
+
+        if (socket) {
+            socket.close();
+            socket = null;
+        }
+
+        document.getElementById("texte").disabled = true;
+        document.getElementById("sendBtn").disabled = true;
+
+        statut("Déconnecté");
+    }
+
+    window.addEventListener("beforeunload", function () {
+        reconnexionActive = false;
+        clearTimeout(reconnexionTimer);
+
+        if (socket) socket.close();
+    });
+
+</script>
+
+</body>
+</html>
